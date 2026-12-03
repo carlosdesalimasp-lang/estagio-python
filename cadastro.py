@@ -2,9 +2,18 @@
 cadastros = []
 
 while True:
-    # Pedir dados do usuário
+    # Pedir nome
     nome = input("Digite o nome: ")
-    idade = input("Digite a idade: ")
+    
+    # Pedir e validar idade
+    while True:
+        try:
+            idade = int(input("Digite a idade: "))
+            break  # Sai do loop se a conversão funcionar
+        except ValueError:
+            print("⚠️ Erro: por favor, digite um número válido para a idade!")
+    
+    # Pedir cargo
     cargo = input("Digite o cargo: ")
     
     # Criar dicionário com os dados
@@ -24,11 +33,13 @@ while True:
         break
 
 # Exibir todos os cadastrados
-print("\n" + "=" * 40)
+print("\n" + "=" * 50)
 print("📋 LISTA DE TODOS OS CADASTRADOS")
-print("=" * 40)
+print("=" * 50)
 
 for i, p in enumerate(cadastros, 1):
     print(f"{i}. Nome: {p['nome']} | Idade: {p['idade']} | Cargo: {p['cargo']}")
 
+print("=" * 50)
+print(f"📊 Total de pessoas cadastradas: {len(cadastros)}")
 print("\n✅ Programa encerrado. Bom trabalho!")
